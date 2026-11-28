@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clerici Auto · dal 1969 (demo)</title>
+<meta name="description" content="Demo di restyling non ufficiale per Clerici Auto S.p.A., realizzata da CarlHost.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--petrol:#0E4A57;--petrol2:#0a3a45;--paper:#F2F4F4;--paper2:#E3E8E9;--ink:#0B1A1F;--asph:#2E3438;--paint:#F2C94C;--muted:#55646a;--line:rgba(11,26,31,.13)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Barlow,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--paint);outline-offset:3px;border-radius:3px}
+.c{font-family:"Barlow Condensed",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:.9;text-transform:none}
+.demo{background:var(--ink);color:#b7c4c8;font-size:12.5px;text-align:center;padding:7px 14px}.demo b{color:#fff}.demo a{color:var(--paint)}
+.top{position:sticky;top:0;z-index:40;background:var(--petrol);color:#fff}
+.top .in{max-width:1340px;margin:0 auto;padding:12px clamp(16px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{text-decoration:none;font-family:"Barlow Condensed";font-weight:800;font-size:26px;letter-spacing:.01em}
+.logo span{color:var(--paint)}
+.nav{display:flex;gap:2px;align-items:center}
+.nav a{text-decoration:none;font-size:15px;padding:9px 12px;border-radius:8px;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.1)}
+.nav .wa{background:var(--paint);color:var(--ink);font-weight:700}
+@media(max-width:860px){.nav a:not(.wa){display:none}}
+
+.hero{position:relative;height:calc(100vh - 88px);min-height:600px;overflow:hidden;background:#3a4145}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.hc{position:absolute;left:clamp(16px,4vw,44px);bottom:clamp(30px,7vh,70px);max-width:720px;color:#fff}
+.hc .tag{display:inline-block;background:var(--paint);color:var(--ink);font-family:"Barlow Condensed";font-weight:700;font-size:18px;padding:4px 12px;border-radius:4px;margin-bottom:16px}
+.hc h1{font-size:clamp(56px,8.4vw,140px);text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hc p{margin-top:16px;font-size:clamp(16px,1.35vw,19.5px);max-width:520px;color:#e4ecee;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 21px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15.5px;border:2px solid transparent}
+.btn.y{background:var(--paint);color:var(--ink)}.btn.y:hover{background:#f6d978}
+.btn.w{border-color:#fff;color:#fff}.btn.w:hover{background:#fff;color:var(--ink)}
+.btn.p{background:var(--petrol);color:#fff}.btn.p:hover{background:var(--petrol2)}
+.btn svg{width:18px;height:18px}
+.counter{position:absolute;right:clamp(16px,4vw,44px);top:clamp(20px,4vh,40px);background:rgba(11,26,31,.82);color:#fff;border-radius:10px;padding:12px 16px;text-align:right}
+.counter b{font-family:"Barlow Condensed";font-size:40px;font-weight:800;line-height:1;display:block;color:var(--paint);font-variant-numeric:tabular-nums}
+.counter small{font-size:13px;color:#b7c4c8}
+
+.nums{background:var(--petrol);color:#fff}
+.nums .in{max-width:1340px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(16px,4vw,44px);display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.nums b{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(54px,6vw,96px);line-height:.9;display:block}
+.nums span{color:#bcd3d8;font-size:15px}
+@media(max-width:760px){.nums .in{grid-template-columns:1fr 1fr}}
+.sec{max-width:1340px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(16px,4vw,44px)}
+.sec h2{font-size:clamp(46px,6vw,100px)}
+.sub{margin-top:16px;max-width:620px;font-size:clamp(16px,1.3vw,18.5px);color:#3d4b50}
+/* motto */
+.motto{display:flex;flex-wrap:wrap;gap:0 .4em;font-family:"Barlow Condensed";font-weight:800;font-size:clamp(60px,10vw,180px);line-height:.88;letter-spacing:-.02em}
+.motto span{color:transparent;-webkit-text-stroke:2px var(--ink);transition:color .5s}
+.motto span.on{color:var(--ink)}
+/* brands */
+.br{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
+.bx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+.bx h3{font-family:"Barlow Condensed";font-weight:700;font-size:24px;margin-bottom:14px}
+.bx ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.bx li{font-family:"Barlow Condensed";font-weight:600;font-size:20px;padding:6px 14px;border-radius:6px;background:var(--paper2)}
+.bx.as li{background:none;border:1.5px dashed rgba(11,26,31,.3)}
+@media(max-width:800px){.br{grid-template-columns:1fr}}
+/* sedi */
+.prov{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.pv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.pv h3{font-family:"Barlow Condensed";font-weight:800;font-size:28px;line-height:1;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
+.pv h3 small{font-family:Barlow;font-weight:500;font-size:13px;color:var(--muted)}
+.pv div{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.pv div b{display:block;font-weight:600}
+.pv a{text-decoration:none;color:var(--petrol);font-weight:600}
+@media(max-width:1000px){.prov{grid-template-columns:1fr 1fr}}@media(max-width:600px){.prov{grid-template-columns:1fr}}
+/* service */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.sv{background:var(--ink);color:#fff;border-radius:14px;padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+.sv h3{font-family:"Barlow Condensed";font-weight:700;font-size:28px;line-height:1}
+.sv p{color:#b7c4c8;font-size:15px}
+.sv:nth-child(2){background:var(--petrol)}.sv:nth-child(3){background:var(--asph)}
+@media(max-width:800px){.svc{grid-template-columns:1fr}}
+.wa{background:var(--paint)}
+.wa .sec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.box{background:var(--ink);color:#fff;border-radius:18px;padding:clamp(20px,3vw,28px)}
+.box .l{font-size:13px;color:#9fb2b8;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chips button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:9px 13px;font-size:15px}
+.chips button.on{background:var(--paint);color:var(--ink);border-color:var(--paint);font-weight:600}
+.bub{background:#DCF8C6;color:#111b21;border-radius:14px 14px 4px 14px;padding:14px 16px;font-size:15px;margin-bottom:18px}
+@media(max-width:860px){.wa .sec{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#8fa0a6;font-size:13.5px}
+footer .in{max-width:1340px;margin:0 auto;padding:40px clamp(16px,4vw,44px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer b{color:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform 1s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}.motto span{color:var(--ink)}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Demo di restyling</b> non ufficiale per Clerici Auto S.p.A., realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Dati e sedi dal sito attuale.</div>
+<header class="top"><div class="in">
+  <a class="logo" href="#top">Clerici<span>auto</span></a>
+  <nav class="nav" aria-label="Principale"><a href="#marchi">Marchi</a><a href="#sedi">Sedi</a><a href="#officina">Officina</a><a href="tel:+39031390538">031 390538</a><a class="wa" href="#whatsapp">WhatsApp</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero" aria-label="Il parco usato Clerici visto dall'alto">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="counter" aria-hidden="true"><b id="cnt">0</b><small>vetture nel parco usato</small></div>
+  <div class="hc">
+    <span class="tag rv">Dal 1969</span>
+    <h1 class="c rv">Oltre 500 usate. Una è già tua.</h1>
+    <p class="rv">Clerici Auto: due generazioni, 16 sedi tra Como, Varese, Milano, Monza e Sondrio, 16 marchi tra vendita e assistenza.</p>
+    <div class="cta rv">
+      <a class="btn y" href="#whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Cerca su WhatsApp</a>
+      <a class="btn w" href="#sedi">Trova la sede</a>
+    </div>
+  </div>
+</section>
+
+<section class="nums"><div class="in">
+  <div><b>16</b><span>sedi sul territorio</span></div><div><b>500+</b><span>vetture nel parco usato</span></div><div><b>16</b><span>marchi trattati</span></div><div><b>11</b><span>officine specializzate</span></div>
+</div></section>
+
+<section class="sec">
+  <p class="motto" id="motto" aria-label="Grinta, voglia e passione"><span>Grinta,</span><span>voglia</span><span>e passione.</span></p>
+  <p class="sub rv">È il motto della famiglia Clerici: dagli esordi con un'officina di riparazione a otto concessionarie multimarca, sempre con un piede nella tradizione e l'altro nell'innovazione.</p>
+</section>
+
+<section class="sec" id="marchi" style="padding-top:0">
+  <h2 class="c rv">Sedici marchi, un solo interlocutore.</h2>
+  <div class="br">
+    <div class="bx rv"><h3>Vendita</h3><ul><li>KIA</li><li>Land Rover</li><li>Volvo</li><li>ŠKODA</li><li>Nissan</li><li>Mazda</li><li>MG</li><li>Omoda</li><li>Jaecoo</li><li>Changan</li><li>Dongfeng</li><li>Veicoli commerciali Nissan e KIA</li></ul></div>
+    <div class="bx as rv"><h3>Assistenza autorizzata</h3><ul><li>Jaguar</li><li>MINI</li><li>BMW</li><li>Alfa Romeo</li><li>Citroën</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" id="sedi" style="padding-top:0">
+  <h2 class="c rv">Le sedi, provincia per provincia.</h2>
+  <div class="prov" id="prov"></div>
+</section>
+
+<section class="sec" id="officina" style="padding-top:0">
+  <h2 class="c rv">Dopo l'acquisto, l'officina.</h2>
+  <div class="svc">
+    <div class="sv rv"><h3>Tagliando e revisioni</h3><p>Prenota il tagliando, centro revisioni ministeriali e LiveAssist.</p></div>
+    <div class="sv rv"><h3>Carrozzeria e pneumatici</h3><p>Carrozzeria, pneumatici, ricambi e accessori.</p></div>
+    <div class="sv rv"><h3>Noleggio e finanziamenti</h3><p>Noleggio auto, Kia Drive, finanziamenti e assicurazione.</p></div>
+  </div>
+</section>
+
+<section class="wa" id="whatsapp">
+  <div class="sec">
+    <div><h2 class="c">Dicci cosa cerchi.</h2><p class="sub" style="color:#3b3216">Scegli tipo di auto e budget: il messaggio arriva al WhatsApp di Clerici Auto, pronto da inviare.</p></div>
+    <div class="box">
+      <div class="l">Cerco</div><div class="chips" id="cA"><button class="on">un SUV</button><button>un'auto per la famiglia</button><button>un'auto elettrica o ibrida</button><button>un'auto low price</button></div>
+      <div class="l">Usata o nuova</div><div class="chips" id="cB"><button class="on">usata</button><button>nuova</button><button>km 0</button></div>
+      <div class="bub" id="bub"></div>
+      <a class="btn y" id="go" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="in"><div><b>Clerici Auto S.p.A.</b><br>Via Varesina 99, Lurate Caccivio (CO) · P.IVA 02100450135</div><div><b>Questa è una demo</b><br>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</div></div></footer>
+
+<script>
+const PV=[["Como",[["Lurate Caccivio","Via Varesina 99","031 390538"],["Tavernerio","SS Briantea, ang. Via Urago 11","031 428111"],["Como","Via Tentorio 11","031 505079"],["Como","Via del Lavoro 16","031 505079"],["Novedrate","Via Novedratese 23","031 4477053"],["Cantù","Via Piemonte 3","031 735177"]]],
+ ["Varese",[["Varese","Viale Belforte 240","0332 331896"],["Induno Olona","Via Bruno Jamoretti 148","0332 200412"],["Saronno","Via Varese 2","02 9688014"],["Saronno","Via Parma 1","02 9688014"],["Busto Arsizio","Viale Luigi Pirandello 14","0331 622176"]]],
+ ["Milano e Monza",[["Milano","Via Gallarate 178","02 3021291"],["Milano","Via G. B. Cassinis 7","02 57406201"],["Monza","Viale Campania 34","039 2001519"]]],
+ ["Sondrio",[["Castione Andevenno","Via Ezio Vanoni 57","0342 358261"]]]];
+document.getElementById("prov").innerHTML=PV.map(([p,l])=>`<div class="pv rv"><h3>${p}<small>${l.length} ${l.length>1?"sedi":"sede"}</small></h3>${l.map(s=>`<div><b>${s[0]}</b>${s[1]}<br><a href="tel:+39${s[2].replace(/\s/g,"")}">${s[2]}</a></div>`).join("")}</div>`).join("");
+let a="un SUV",b="usata";
+function upd(){const t=`Salve, cerco ${a} ${b==="km 0"?"a km 0":b}. Cosa avete disponibile?`;document.getElementById("bub").textContent=t;document.getElementById("go").href="https://wa.me/393346931893?text="+encodeURIComponent(t);}
+[["cA",v=>a=v],["cB",v=>b=v]].forEach(([id,s])=>document.getElementById(id).addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;x.parentNode.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));s(x.textContent);upd();}));upd();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const mo=document.getElementById("motto");new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...mo.children].forEach((s,i)=>setTimeout(()=>s.classList.add("on"),i*450));}}),{threshold:.5}).observe(mo);
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from "three";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas=document.getElementById("gl"),cnt=document.getElementById("cnt");
+let r;try{r=new THREE.WebGLRenderer({canvas,antialias:true});}catch(e){}
+if(r){
+r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.setClearColor(0x3a4145,1);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x3a4145,30,70);
+const cam=new THREE.PerspectiveCamera(40,1,.1,200);
+scene.add(new THREE.HemisphereLight(0xffffff,0x334044,1.3));
+const sun=new THREE.DirectionalLight(0xfff3df,2.2);sun.position.set(-14,24,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:80});scene.add(sun);
+// asphalt with painted stalls (shader)
+const ROWS=10,COLS=52,SW=1.25,SL=2.6,AISLE=3.2;
+const lotW=COLS*SW,lotD=ROWS*SL+Math.ceil(ROWS/2)*AISLE;
+const asphalt=new THREE.ShaderMaterial({uniforms:{uW:{value:lotW},uSW:{value:SW},uSL:{value:SL},uA:{value:AISLE}},
+ vertexShader:`varying vec2 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xz;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float uW,uSW,uSL,uA;varying vec2 vP;
+ float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+ void main(){vec3 c=vec3(.2,.215,.225)+(h(floor(vP*24.))-.5)*.035;
+  float band=uSL*2.+uA;float z=mod(vP.y+1000.*band,band);float inStalls=step(z,uSL*2.);
+  float x=mod(vP.x+1000.*uSW,uSW);float sep=(1.-smoothstep(.02,.05,min(x,uSW-x)))*inStalls*step(.15,z)*step(z,uSL*2.-.15);
+  float mid=1.-smoothstep(.02,.05,abs(z-uSL));mid*=inStalls;
+  float edge=(1.-smoothstep(.03,.07,abs(z-uSL*2.)))+(1.-smoothstep(.03,.07,z));
+  float arrow=0.;float az=z-uSL*2.-uA*.5;if(abs(az)<.06&&mod(vP.x,6.)<2.2)arrow=1.;
+  vec3 paint=vec3(.95,.79,.3);c=mix(c,vec3(.92),clamp(sep+mid,0.,1.)*.85);c=mix(c,paint,clamp(edge*.0+arrow,0.,1.)*.9);
+  float inside=step(abs(vP.x),uW*.5+.6);c=mix(vec3(.31,.36,.33),c,inside);
+  gl_FragColor=vec4(c,1.);}`});
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),asphalt);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const shadowCatcher=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.35}));shadowCatcher.rotation.x=-Math.PI/2;shadowCatcher.position.y=.002;shadowCatcher.receiveShadow=true;scene.add(shadowCatcher);
+// cars
+const body=new THREE.BoxGeometry(1.0,.42,2.15);body.translate(0,.32,0);
+const cabin=new THREE.BoxGeometry(.86,.36,1.15);cabin.translate(0,.68,-.08);
+const glassM=new THREE.MeshStandardMaterial({color:0x1b2328,metalness:.2,roughness:.15});
+const paintM=new THREE.MeshStandardMaterial({metalness:.55,roughness:.35});
+const N=520;const cars=new THREE.InstancedMesh(body,paintM,N),cabs=new THREE.InstancedMesh(cabin,glassM,N);cars.castShadow=cabs.castShadow=true;
+const pal=[0xf1f2f0,0xd9dcde,0x9aa1a6,0x5b6268,0x1f2428,0x1f3550,0x7a1f24,0xbfb39a,0x2d4f45,0x0E4A57];
+const slots=[];for(let r_=0;r_<ROWS;r_++)for(let c=0;c<COLS;c++){const band=Math.floor(r_/2),inBand=r_%2;const z=band*(SL*2+AISLE)+inBand*SL+SL/2-lotD/2;const x=c*SW+SW/2-lotW/2;slots.push({x,z,rot:inBand?Math.PI:0});}
+slots.sort(()=>Math.random()-.5);
+const used=slots.slice(0,N);const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(1,1,1),p=new THREE.Vector3(),col=new THREE.Color();
+const arrive=used.map((sl,i)=>({sl,t0:reduce?-9:Math.random()*2.2+i*.002}));
+used.forEach((sl,i)=>{col.set(pal[(i*7+Math.floor(Math.random()*3))%pal.length]);cars.setColorAt(i,col);});
+scene.add(cars,cabs);
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<760?55:40;cam.updateProjectionMatrix();}
+addEventListener("resize",resize);resize();
+let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+const clock=new THREE.Clock();
+function frame(){const t=clock.getElapsedTime();let shown=0;
+ arrive.forEach((a,i)=>{const k=reduce?1:Math.min(1,Math.max(0,(t-a.t0)/1.1));if(k>0)shown++;const e=1-Math.pow(1-k,3);
+  p.set(a.sl.x,0,a.sl.z+(1-e)*(a.sl.rot?-3.4:3.4));q.setFromAxisAngle(new THREE.Vector3(0,1,0),a.sl.rot);s.setScalar(k<=0?0.0001:1);m4.compose(p,q,s);cars.setMatrixAt(i,m4);cabs.setMatrixAt(i,m4);});
+ cars.instanceMatrix.needsUpdate=true;cabs.instanceMatrix.needsUpdate=true;if(cars.instanceColor)cars.instanceColor.needsUpdate=t<.2;
+ cnt.textContent=Math.min(500,Math.round(shown/N*500))+(shown>=N?"+":"");
+ const a=reduce?.4:t*.03+.4;cam.position.set(Math.sin(a)*22+mx*4,26+my*-3,Math.cos(a)*22+6);cam.lookAt(mx*2,0,0);
+ r.render(scene,cam);requestAnimationFrame(frame);}
+frame();
+}
+</script>
+</body>
+</html>
