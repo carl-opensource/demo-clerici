@@ -2,236 +2,366 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Clerici Auto · dal 1969 (demo)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex,nofollow">
+<title>Clerici Auto · Usato e 16 marchi in Lombardia (demo)</title>
 <meta name="description" content="Demo di restyling non ufficiale per Clerici Auto S.p.A., realizzata da CarlHost.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&display=swap" rel="stylesheet">
 <style>
-:root{--petrol:#0E4A57;--petrol2:#0a3a45;--paper:#F2F4F4;--paper2:#E3E8E9;--ink:#0B1A1F;--asph:#2E3438;--paint:#F2C94C;--muted:#55646a;--line:rgba(11,26,31,.13)}
+:root{--ink:#0C1020;--blue:#1F4BFF;--blue2:#3a62ff;--bg:#F4F6FA;--muted:#5C6478;--line:rgba(12,16,32,.11);--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Barlow,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--paint);outline-offset:3px;border-radius:3px}
-.c{font-family:"Barlow Condensed",sans-serif;font-weight:800;letter-spacing:-.01em;line-height:.9;text-transform:none}
-.demo{background:var(--ink);color:#b7c4c8;font-size:12.5px;text-align:center;padding:7px 14px}.demo b{color:#fff}.demo a{color:var(--paint)}
-.top{position:sticky;top:0;z-index:40;background:var(--petrol);color:#fff}
-.top .in{max-width:1340px;margin:0 auto;padding:12px clamp(16px,4vw,44px);display:flex;justify-content:space-between;align-items:center;gap:14px}
-.logo{text-decoration:none;font-family:"Barlow Condensed";font-weight:800;font-size:26px;letter-spacing:.01em}
-.logo span{color:var(--paint)}
-.nav{display:flex;gap:2px;align-items:center}
-.nav a{text-decoration:none;font-size:15px;padding:9px 12px;border-radius:8px;font-weight:500}
-.nav a:hover{background:rgba(255,255,255,.1)}
-.nav .wa{background:var(--paint);color:var(--ink);font-weight:700}
-@media(max-width:860px){.nav a:not(.wa){display:none}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.demo{position:relative;z-index:60;background:var(--ink);color:#b6bccc;font-size:12.5px;text-align:center;padding:7px 16px}
+.demo a{color:#fff;text-decoration:underline}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(34px,4.4vw,60px)}
+.lead{font-size:clamp(17px,1.35vw,19px);color:var(--muted);max-width:58ch}
+.nav{position:fixed;left:0;right:0;top:31px;z-index:50;transition:background .35s,box-shadow .35s,top .2s}
+.nav.solid{background:rgba(244,246,250,.86);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--line)}
+.nav-in{height:72px;display:flex;align-items:center;gap:28px;width:min(1320px,100% - 48px);margin-inline:auto}
+.logo{font-weight:800;font-size:23px;letter-spacing:-.04em}
+.logo b{color:var(--blue)}
+.logo small{display:block;font-size:11.5px;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:-2px}
+.nav ul{display:flex;gap:4px;list-style:none;margin-left:auto}
+.nav ul a{padding:9px 14px;border-radius:99px;font-size:15px;font-weight:550;transition:background .2s}
+.nav ul a:hover{background:rgba(31,75,255,.08)}
+.cta{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:99px;background:var(--blue);color:#fff;font-weight:650;font-size:15px;transition:transform .25s,background .25s;box-shadow:0 14px 30px -14px rgba(31,75,255,.7)}
+.cta:hover{transform:translateY(-2px);background:var(--blue2)}
+.cta svg{width:18px;height:18px}
+.ghost{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:15px;transition:border-color .2s}
+.ghost:hover{border-color:var(--ink)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);margin:4px auto}
 
-.hero{position:relative;height:calc(100vh - 88px);min-height:600px;overflow:hidden;background:#3a4145}
-#gl{position:absolute;inset:0;width:100%;height:100%}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,26,31,.88) 0%,rgba(11,26,31,.6) 34%,rgba(11,26,31,0) 62%),linear-gradient(0deg,rgba(11,26,31,.55),transparent 45%)}
-.hc,.counter{z-index:2}
-.hc{position:absolute;left:clamp(16px,4vw,44px);bottom:clamp(30px,7vh,70px);max-width:720px;color:#fff}
-.hc .tag{display:inline-block;background:var(--paint);color:var(--ink);font-family:"Barlow Condensed";font-weight:700;font-size:18px;padding:4px 12px;border-radius:4px;margin-bottom:16px}
-.hc h1{font-size:clamp(56px,8.4vw,140px);text-shadow:0 4px 30px rgba(0,0,0,.35)}
-.hc p{margin-top:16px;font-size:clamp(16px,1.35vw,19.5px);max-width:520px;color:#e4ecee;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 21px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15.5px;border:2px solid transparent}
-.btn.y{background:var(--paint);color:var(--ink)}.btn.y:hover{background:#f6d978}
-.btn.w{border-color:#fff;color:#fff}.btn.w:hover{background:#fff;color:var(--ink)}
-.btn.p{background:var(--petrol);color:#fff}.btn.p:hover{background:var(--petrol2)}
-.btn svg{width:18px;height:18px}
-.counter{position:absolute;right:clamp(16px,4vw,44px);top:clamp(20px,4vh,40px);background:rgba(11,26,31,.82);color:#fff;border-radius:10px;padding:12px 16px;text-align:right}
-.counter b{font-family:"Barlow Condensed";font-size:40px;font-weight:800;line-height:1;display:block;color:var(--paint);font-variant-numeric:tabular-nums}
-.counter small{font-size:13px;color:#b7c4c8}
+.hero{position:relative;height:100vh;min-height:700px;overflow:hidden;background:radial-gradient(90% 80% at 70% 50%,#fff,#E9EDF5)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#gl.drag{cursor:grabbing}
+.hero-in{position:relative;z-index:3;height:100%;width:min(1320px,100% - 48px);margin-inline:auto;display:flex;flex-direction:column;justify-content:center;padding-top:60px;pointer-events:none;max-width:560px;margin-left:max(24px,calc((100% - 1320px)/2))}
+.hero-in>*{pointer-events:auto}
+.hero h1{font-size:clamp(48px,min(6.2vw,10.5vh),96px);letter-spacing:-.05em}
+.hero h1 b{color:var(--blue);font-weight:700}
+.hero p.sub{margin-top:20px;font-size:clamp(17px,1.3vw,19px);color:var(--muted);max-width:42ch}
+.fpan{margin-top:26px;background:rgba(255,255,255,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px;padding:14px;box-shadow:0 0 0 1px var(--line),0 30px 60px -36px rgba(12,16,32,.4);display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px}
+.fpan .bud{grid-column:span 2;padding:6px 6px 2px}
+.bud .r{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
+.bud .r b{color:var(--ink);font-size:15px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--blue) var(--p,100%),rgba(12,16,32,.12) var(--p,100%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--blue);margin-top:-8px;box-shadow:0 4px 10px rgba(31,75,255,.3)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:rgba(12,16,32,.12)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--blue)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.fpan .res{grid-column:span 2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 6px}
+.fpan .res span{font-weight:600}
+.fpan .res span b{color:var(--blue);font-size:20px}
+.fpan .res a{font-size:14px;font-weight:650;color:var(--blue)}
+.tip{position:absolute;z-index:5;left:0;top:0;pointer-events:none;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 0 0 1px var(--line),0 20px 40px -20px rgba(12,16,32,.45);opacity:0;transition:opacity .2s;min-width:200px}
+.tip b{display:block;font-size:15px}
+.tip span{font-size:13px;color:var(--muted)}
+.tip i{display:block;font-style:normal;font-weight:700;color:var(--blue);font-size:18px;margin-top:2px}
+.hint{position:absolute;z-index:4;right:max(24px,calc((100% - 1320px)/2));bottom:28px;font-size:13px;color:var(--muted);font-weight:500}
 
-.nums{background:var(--petrol);color:#fff}
-.nums .in{max-width:1340px;margin:0 auto;padding:clamp(40px,5vw,64px) clamp(16px,4vw,44px);display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.nums b{font-family:"Barlow Condensed";font-weight:800;font-size:clamp(54px,6vw,96px);line-height:.9;display:block}
-.nums span{color:#bcd3d8;font-size:15px}
-@media(max-width:760px){.nums .in{grid-template-columns:1fr 1fr}}
-.sec{max-width:1340px;margin:0 auto;padding:clamp(80px,10vw,140px) clamp(16px,4vw,44px)}
-.sec h2{font-size:clamp(46px,6vw,100px)}
-.sub{margin-top:16px;max-width:620px;font-size:clamp(16px,1.3vw,18.5px);color:#3d4b50}
-/* motto */
-.motto{display:flex;flex-wrap:wrap;gap:0 .4em;font-family:"Barlow Condensed";font-weight:800;font-size:clamp(60px,10vw,180px);line-height:.88;letter-spacing:-.02em}
-.motto span{color:transparent;-webkit-text-stroke:2px var(--ink);transition:color .5s}
-.motto span.on{color:var(--ink)}
-/* brands */
-.br{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:44px}
-.bx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
-.bx h3{font-family:"Barlow Condensed";font-weight:700;font-size:24px;margin-bottom:14px}
-.bx ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.bx li{font-family:"Barlow Condensed";font-weight:600;font-size:20px;padding:6px 14px;border-radius:6px;background:var(--paper2)}
-.bx.as li{background:none;border:1.5px dashed rgba(11,26,31,.3)}
-@media(max-width:800px){.br{grid-template-columns:1fr}}
-/* sedi */
-.prov{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
-.pv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
-.pv h3{font-family:"Barlow Condensed";font-weight:800;font-size:28px;line-height:1;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
-.pv h3 small{font-family:Barlow;font-weight:500;font-size:13px;color:var(--muted)}
-.pv div{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
-.pv div b{display:block;font-weight:600}
-.pv a{text-decoration:none;color:var(--petrol);font-weight:600}
-@media(max-width:1000px){.prov{grid-template-columns:1fr 1fr}}@media(max-width:600px){.prov{grid-template-columns:1fr}}
-/* service */
-.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
-.sv{background:var(--ink);color:#fff;border-radius:14px;padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
-.sv h3{font-family:"Barlow Condensed";font-weight:700;font-size:28px;line-height:1}
-.sv p{color:#b7c4c8;font-size:15px}
-.sv:nth-child(2){background:var(--petrol)}.sv:nth-child(3){background:var(--asph)}
-@media(max-width:800px){.svc{grid-template-columns:1fr}}
-.wa{background:var(--paint)}
-.wa .sec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
-.box{background:var(--ink);color:#fff;border-radius:18px;padding:clamp(20px,3vw,28px)}
-.box .l{font-size:13px;color:#9fb2b8;margin-bottom:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-.chips button{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:9px 13px;font-size:15px}
-.chips button.on{background:var(--paint);color:var(--ink);border-color:var(--paint);font-weight:600}
-.bub{background:#DCF8C6;color:#111b21;border-radius:14px 14px 4px 14px;padding:14px 16px;font-size:15px;margin-bottom:18px}
-@media(max-width:860px){.wa .sec{grid-template-columns:1fr}}
-footer{background:var(--ink);color:#8fa0a6;font-size:13.5px}
-footer .in{max-width:1340px;margin:0 auto;padding:40px clamp(16px,4vw,44px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
-footer b{color:#fff}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s,transform 1s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}.motto span{color:var(--ink)}}
+/* dropdown */
+.dd{position:relative}
+.ddb{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:12px 44px 12px 16px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:left;position:relative;transition:border-color .2s,box-shadow .2s}
+.ddb:hover{border-color:rgba(12,16,32,.3)}
+.ddb[aria-expanded=true]{border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,75,255,.12)}
+.ddb small{font-size:12px;color:var(--muted);font-weight:600}
+.ddb b{font-size:15.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ddb svg{position:absolute;right:16px;top:50%;width:14px;height:14px;margin-top:-7px;transition:transform .3s}
+.ddb[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddl{position:absolute;z-index:40;top:calc(100% + 8px);left:0;right:0;min-width:220px;max-height:320px;overflow:auto;list-style:none;background:#fff;border-radius:14px;padding:6px;box-shadow:0 24px 60px -20px rgba(12,16,32,.4),0 0 0 1px var(--line);opacity:0;transform:translateY(-6px) scale(.98);transform-origin:top;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.1,1)}
+.dd.open .ddl{opacity:1;transform:none;pointer-events:auto}
+.ddl li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:550;font-size:15px}
+.ddl li:hover,.ddl li.act{background:var(--bg)}
+.ddl li img{width:28px;height:22px;object-fit:contain;flex:none}
+.ddl li em{font-style:normal;font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.ddl li svg{flex:none;width:16px;height:16px;opacity:0;margin-left:auto;color:var(--blue)}
+.ddl li em+svg{margin-left:8px}
+.ddl li[aria-selected=true] svg{opacity:1}
+
+.sec{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px;flex-wrap:wrap}
+.head .lead{margin-top:14px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.1,1)}
+.rv.in{opacity:1;transform:none}
+
+.cars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.car{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.car:hover{transform:translateY(-4px);box-shadow:0 1px 0 var(--line),0 26px 50px -30px rgba(12,16,32,.45)}
+.car .im{aspect-ratio:3/2;background:#e6e9f0;overflow:hidden}
+.car .im img{width:100%;height:100%;object-fit:cover}
+.car .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.car h3{font-size:16.5px;font-weight:650;letter-spacing:-.015em;line-height:1.25}
+.car .sp{display:flex;gap:6px;flex-wrap:wrap}
+.car .sp span{font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--bg)}
+.car .pr{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px}
+.car .pr b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.car .pr a{font-size:13px;font-weight:650;color:var(--blue)}
+.more{display:flex;justify-content:center;margin-top:26px;gap:12px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);background:#fff;border-radius:16px}
+
+.brands{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.bx{background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 1px 0 var(--line)}
+.bx h3{font-size:20px;margin-bottom:16px}
+.lg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lg div{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.lg img{height:32px;object-fit:contain}
+.bx.as .lg{grid-template-columns:repeat(3,1fr)}
+
+.pv{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pc{background:#fff;border-radius:var(--r);padding:22px;box-shadow:0 1px 0 var(--line)}
+.pc h3{font-size:22px;display:flex;justify-content:space-between;align-items:baseline}
+.pc h3 span{font-size:13px;font-weight:600;color:var(--muted)}
+.pc ul{list-style:none;margin-top:12px}
+.pc li{padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.pc li b{display:block;font-weight:650}
+.pc li span{color:var(--muted)}
+.pc li a{color:var(--blue);font-weight:600}
+
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sv{background:var(--ink);color:#fff;border-radius:var(--r);padding:26px;min-height:200px;display:flex;flex-direction:column;gap:8px}
+.sv h3{font-size:21px}
+.sv p{color:rgba(255,255,255,.72);font-size:15px}
+.sv a{margin-top:auto;font-weight:650;color:#9fb3ff}
+
+.comp{background:#fff}
+.cgrid{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:start}
+.form{background:var(--bg);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.phone{background:var(--ink);border-radius:16px;padding:18px}
+.phone .top{display:flex;align-items:center;gap:10px;font-size:13.5px;color:rgba(255,255,255,.7);margin-bottom:14px}
+.phone .top i{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px}
+.bubble{background:#005c4b;color:#e9fdf6;padding:12px 14px;border-radius:14px 14px 4px 14px;font-size:15px;line-height:1.45;margin-left:auto;max-width:88%}
+.route{font-size:13.5px;color:var(--muted)}
+.form .cta{justify-content:center}
+footer{background:var(--ink);color:#a4abbc;padding:56px 0 40px;font-size:14px}
+.fg{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer b{color:#fff;display:block;margin-bottom:8px}
+
+@media (max-width:1080px){
+ .cars{grid-template-columns:repeat(3,1fr)}
+ .brands{grid-template-columns:1fr}
+ .pv{grid-template-columns:repeat(2,1fr)}
+ .svc{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+ .nav ul,.nav .cta{display:none}.burger{display:block}
+ .nav-in{height:64px;width:calc(100% - 32px)}
+ .nav.open ul{display:flex;position:absolute;top:64px;left:12px;right:12px;flex-direction:column;background:#fff;border-radius:18px;padding:10px;box-shadow:0 20px 40px -20px rgba(12,16,32,.4)}
+ .wrap{width:calc(100% - 32px)}
+ .hero{height:auto;min-height:100svh;display:flex;flex-direction:column}
+ #gl{position:relative;order:2;height:min(105vw,440px)}
+ .hero-in{order:1;width:calc(100% - 32px);margin:0 16px;padding:110px 0 0;height:auto;max-width:none}
+ .hero h1{font-size:46px}
+ .fpan{max-width:none}
+ .hint,.tip{display:none}
+ .sec{padding:76px 0}
+ .cars{grid-template-columns:1fr 1fr;gap:10px}
+ .car h3{font-size:14.5px}.car .pr b{font-size:17px}.car .sp{display:none}
+ .lg{grid-template-columns:repeat(3,1fr)}
+ .pv{grid-template-columns:1fr}
+ .svc{grid-template-columns:1fr}
+ .cgrid{grid-template-columns:1fr;gap:28px}
+ .g3{grid-template-columns:1fr}
+ .fg{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="demo"><b>Demo di restyling</b> non ufficiale per Clerici Auto S.p.A., realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Dati e sedi dal sito attuale.</div>
-<header class="top"><div class="in">
-  <a class="logo" href="#top">Clerici<span>auto</span></a>
-  <nav class="nav" aria-label="Principale"><a href="#marchi">Marchi</a><a href="#sedi">Sedi</a><a href="#officina">Officina</a><a href="tel:+39031390538">031 390538</a><a class="wa" href="#whatsapp">WhatsApp</a></nav>
-</div></header>
+<div class="demo">Demo di restyling non ufficiale per Clerici Auto S.p.A., realizzata da <a href="https://carlhost.com" target="_blank" rel="noopener">CarlHost</a>. Auto usate, marchi e sedi dal sito attuale.</div>
+<header class="nav" id="nav">
+ <div class="nav-in">
+  <a class="logo" href="#top">clerici<b>auto</b><small>Dal 1969, Como, Varese, Milano, Monza e Sondrio</small></a>
+  <ul id="menu"><li><a href="#usato">Usato</a></li><li><a href="#marchi">Marchi</a></li><li><a href="#sedi">Sedi</a></li><li><a href="#officina">Officina</a></li></ul>
+  <a class="cta" href="#scrivi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>WhatsApp</a>
+  <button class="burger" id="burger" aria-label="Apri il menu" aria-expanded="false"><span></span><span></span></button>
+ </div>
+</header>
 
 <main id="top">
-<section class="hero" aria-label="Il parco usato Clerici visto dall'alto">
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <div class="counter" aria-hidden="true"><b id="cnt">0</b><small>vetture nel parco usato</small></div>
-  <div class="hc">
-    <span class="tag rv">Dal 1969</span>
-    <h1 class="c rv">Oltre 500 usate. Una è già tua.</h1>
-    <p class="rv">Clerici Auto: due generazioni, 16 sedi tra Como, Varese, Milano, Monza e Sondrio, 16 marchi tra vendita e assistenza.</p>
-    <div class="cta rv">
-      <a class="btn y" href="#whatsapp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>Cerca su WhatsApp</a>
-      <a class="btn w" href="#sedi">Trova la sede</a>
-    </div>
-  </div>
+<section class="hero" id="hero">
+ <canvas id="gl" aria-label="Galleria 3D delle auto usate: trascina per ruotarla, tocca un'auto per aprire la scheda"></canvas>
+ <div class="hero-in">
+  <h1>Centinaia di usate. <b>Una è già tua.</b></h1>
+  <p class="sub">Grinta, voglia e passione dal 1969: Clerici Auto ha 16 sedi tra Como, Varese, Milano, Monza e Sondrio. Filtra le auto qui accanto e trova la tua in un attimo.</p>
+ <div class="fpan" role="group" aria-label="Filtri auto usate">
+  <div class="dd" id="ddK" data-label="Cerco"></div>
+  <div class="dd" id="ddB" data-label="Marca"></div>
+  <div class="bud"><div class="r"><span>Budget massimo</span><b id="budv">Qualsiasi</b></div><input type="range" id="bud" min="5000" max="80000" step="1000" value="80000" aria-label="Budget massimo"></div>
+  <div class="res"><span><b id="cnt">64</b> auto trovate</span><a href="#usato">Vedi la lista</a></div>
+ </div>
+ </div>
+ <div class="tip" id="tip"><b></b><span></span><i></i></div>
+ <div class="hint">Trascina per ruotare, tocca un'auto per aprire la scheda</div>
 </section>
 
-<section class="nums"><div class="in">
-  <div><b>16</b><span>sedi sul territorio</span></div><div><b>500+</b><span>vetture nel parco usato</span></div><div><b>16</b><span>marchi trattati</span></div><div><b>11</b><span>officine specializzate</span></div>
-</div></section>
-
-<section class="sec">
-  <p class="motto" id="motto" aria-label="Grinta, voglia e passione"><span>Grinta,</span><span>voglia</span><span>e passione.</span></p>
-  <p class="sub rv">È il motto della famiglia Clerici: dagli esordi con un'officina di riparazione a otto concessionarie multimarca, sempre con un piede nella tradizione e l'altro nell'innovazione.</p>
+<section class="sec" id="usato">
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">Le auto che fanno per te.</h2><p class="lead rv">Una selezione dell'usato pubblicato oggi sul sito, con chilometri e prezzo. Ogni scheda porta all'annuncio completo.</p></div></div>
+  <div class="cars" id="cars"></div>
+  <div class="more"><a class="ghost" href="https://www.clericiauto.it/auto/usate/" target="_blank" rel="noopener">Tutto l'usato Clerici</a></div>
+ </div>
 </section>
 
 <section class="sec" id="marchi" style="padding-top:0">
-  <h2 class="c rv">Sedici marchi, un solo interlocutore.</h2>
-  <div class="br">
-    <div class="bx rv"><h3>Vendita</h3><ul><li>KIA</li><li>Land Rover</li><li>Volvo</li><li>ŠKODA</li><li>Nissan</li><li>Mazda</li><li>MG</li><li>Omoda</li><li>Jaecoo</li><li>Changan</li><li>Dongfeng</li><li>Veicoli commerciali Nissan e KIA</li></ul></div>
-    <div class="bx as rv"><h3>Assistenza autorizzata</h3><ul><li>Jaguar</li><li>MINI</li><li>BMW</li><li>Alfa Romeo</li><li>Citroën</li></ul></div>
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">Sedici marchi, un solo interlocutore.</h2></div></div>
+  <div class="brands">
+   <div class="bx rv"><h3>Vendita e assistenza</h3><div class="lg" id="lgV"></div></div>
+   <div class="bx as rv"><h3>Assistenza autorizzata</h3><div class="lg" id="lgA"></div><p class="lead" style="font-size:15px;margin-top:18px">Veicoli commerciali Nissan e KIA, 11 officine specializzate.</p></div>
   </div>
+ </div>
 </section>
 
 <section class="sec" id="sedi" style="padding-top:0">
-  <h2 class="c rv">Le sedi, provincia per provincia.</h2>
-  <div class="prov" id="prov"></div>
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">Le sedi, provincia per provincia.</h2></div></div>
+  <div class="pv" id="pv"></div>
+ </div>
 </section>
 
 <section class="sec" id="officina" style="padding-top:0">
-  <h2 class="c rv">Dopo l'acquisto, l'officina.</h2>
+ <div class="wrap">
+  <div class="head"><div><h2 class="rv">Dopo l'acquisto, l'officina.</h2></div></div>
   <div class="svc">
-    <div class="sv rv"><h3>Tagliando e revisioni</h3><p>Prenota il tagliando, centro revisioni ministeriali e LiveAssist.</p></div>
-    <div class="sv rv"><h3>Carrozzeria e pneumatici</h3><p>Carrozzeria, pneumatici, ricambi e accessori.</p></div>
-    <div class="sv rv"><h3>Noleggio e finanziamenti</h3><p>Noleggio auto, Kia Drive, finanziamenti e assicurazione.</p></div>
+   <article class="sv rv"><h3>Tagliando e revisioni</h3><p>Prenota il tagliando, centro revisioni ministeriali e LiveAssist.</p><a href="https://service.clericiauto.it/prenota-tagliando-auto/" target="_blank" rel="noopener">Prenota il tagliando</a></article>
+   <article class="sv rv"><h3>Carrozzeria e pneumatici</h3><p>Carrozzeria, pneumatici, ricambi e accessori.</p><a href="https://service.clericiauto.it/carrozzeria/" target="_blank" rel="noopener">Scopri la carrozzeria</a></article>
+   <article class="sv rv"><h3>Noleggio e finanziamenti</h3><p>Noleggio auto, Kia Drive, finanziamenti e assicurazione.</p><a href="#scrivi">Chiedi un'offerta</a></article>
   </div>
+ </div>
 </section>
 
-<section class="wa" id="whatsapp">
-  <div class="sec">
-    <div><h2 class="c">Dicci cosa cerchi.</h2><p class="sub" style="color:#3b3216">Scegli tipo di auto e budget: il messaggio arriva al WhatsApp di Clerici Auto, pronto da inviare.</p></div>
-    <div class="box">
-      <div class="l">Cerco</div><div class="chips" id="cA"><button class="on">un SUV</button><button>un'auto per la famiglia</button><button>un'auto elettrica o ibrida</button><button>un'auto low price</button></div>
-      <div class="l">Usata o nuova</div><div class="chips" id="cB"><button class="on">usata</button><button>nuova</button><button>km 0</button></div>
-      <div class="bub" id="bub"></div>
-      <a class="btn y" id="go" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
-    </div>
+<section class="sec comp" id="scrivi">
+ <div class="wrap cgrid">
+  <div><h2 class="rv">Dicci cosa cerchi.</h2><p class="lead rv" style="margin-top:16px">Scegli tipo di auto e budget: il messaggio arriva al WhatsApp di Clerici Auto, pronto da inviare.</p></div>
+  <div class="form rv">
+   <div class="g3"><div class="dd" id="ddC" data-label="Cerco"></div><div class="dd" id="ddU" data-label="Usata o nuova"></div></div>
+   <div class="phone"><div class="top"><i>C</i><span>Clerici Auto</span></div><div class="bubble" id="bubble"></div></div>
+   <p class="route">Arriva al WhatsApp di Clerici Auto, che ti ricontatta dalla sede più vicina.</p>
+   <a class="cta" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>Apri WhatsApp</a>
   </div>
+ </div>
 </section>
 </main>
-<footer><div class="in"><div><b>Clerici Auto S.p.A.</b><br>Via Varesina 99, Lurate Caccivio (CO) · P.IVA 02100450135</div><div><b>Questa è una demo</b><br>Restyling dimostrativo non ufficiale, realizzato da CarlHost. Non indicizzato.</div></div></footer>
+<footer><div class="wrap fg"><div><b>Clerici Auto S.p.A.</b>Via Varesina 99, Lurate Caccivio (CO)<br>P.IVA 02100450135</div><div><b>Dal 1969</b>Grinta, voglia e passione: due generazioni della famiglia Clerici.</div><div><b>Questa è una demo</b>Restyling dimostrativo non ufficiale realizzato da CarlHost. Marchi e immagini appartengono ai rispettivi titolari. Pagina non indicizzata.</div></div></footer>
 
 <script>
+const CARS=[["1001035822", "Volvo XC60 D4 AWD Geartronic Business 2018", "Volvo", 75000, 19900, "Diesel", 2018, 1, "https://www.clericiauto.it/auto/usate/como/volvo/xc60/diesel/d4-awd-geartronic-business/1001035822/"], ["1001035821", "Nissan Qashqai MHEV 140 CV Tekna (TETTO PAN.) 2021", "Nissan", 102500, 16900, "Ibrida", 2021, 1, "https://www.clericiauto.it/auto/usate/como/nissan/qashqai/ibrida/mhev-140-cv-tekna-tetto-pan/1001035821/"], ["1001035820", "Suzuki Ignis 1.2 Hybrid Top 2024", "Suzuki", 50600, 14900, "Ibrida", 2024, 0, "https://www.clericiauto.it/auto/usate/como/suzuki/ignis/ibrida/1-2-hybrid-top/1001035820/"], ["1001035819", "Nissan Micra IG-T 92 5 porte Acenta 2023", "Nissan", 40900, 12500, "Benzina", 2023, 0, "https://www.clericiauto.it/auto/usate/como/nissan/micra/benzina/ig-t-92-5-porte-acenta/1001035819/"], ["1001035818", "Škoda Fabia 1.0 MPI 75 CV Twin Color Design Edition Nero 2017", "Škoda", 102700, 9500, "Benzina", 2017, 0, "https://www.clericiauto.it/auto/usate/como/skoda/fabia/benzina/1-0-mpi-75-cv-twin-color-design-edition-nero/1001035818/"], ["1001035817", "Nissan Qashqai e-Power N-Connecta 2026", "Nissan", 300, 34900, "Ibrida", 2026, 1, "https://www.clericiauto.it/auto/usate/como/nissan/qashqai/ibrida/e-power-n-connecta/1001035817/"], ["1001035816", "Kia Picanto 1.0 12V 5 porte Active 2019", "Kia", 66100, 9900, "Benzina", 2019, 0, "https://www.clericiauto.it/auto/usate/como/kia/picanto/benzina/1-0-12v-5-porte-active/1001035816/"], ["1001035815", "Toyota C-HR 1.8 Hybrid E-CVT Style 2018", "Toyota", 88200, 13900, "Ibrida", 2018, 1, "https://www.clericiauto.it/auto/usate/como/toyota/c-hr/ibrida/1-8-hybrid-e-cvt-style/1001035815/"], ["1001035814", "Nissan Qashqai e-Power N-Connecta 2023", "Nissan", 63700, 23900, "Ibrida", 2023, 1, "https://www.clericiauto.it/auto/usate/como/nissan/qashqai/ibrida/e-power-n-connecta/1001035814/"], ["1001035813", "BMW Z4 2.0i cat Roadster 2007", "BMW", 87700, 15900, "Benzina", 2007, 0, "https://www.clericiauto.it/auto/usate/como/bmw/z4/benzina/2-0i-cat-roadster/1001035813/"], ["1001035812", "MG ZS 1.0T-GDI aut. Luxury 2022", "MG", 68400, 12500, "Benzina", 2022, 1, "https://www.clericiauto.it/auto/usate/como/mg/zs/benzina/1-0t-gdi-aut-luxury/1001035812/"], ["1001033356", "Kia Sportage 1.6 T-GDI DCT7 AWD GT Line 2019", "Kia", 79000, 14900, "Benzina", 2019, 1, "https://www.clericiauto.it/auto/usate/como/kia/sportage/benzina/1-6-t-gdi-dct7-awd-gt-line/1001033356/"], ["1001033353", "Kia Sportage 1.6 TGDi PHEV AWD AT Style 2023", "Kia", 43600, 24500, "Ibrida", 2023, 1, "https://www.clericiauto.it/auto/usate/como/kia/sportage/ibrida/1-6-tgdi-phev-awd-at-style/1001033353/"], ["1001033351", "Peugeot 3008 BlueHDi 130 S&S GT 2021", "Peugeot", 34700, 17800, "Diesel", 2021, 1, "https://www.clericiauto.it/auto/usate/como/peugeot/3008/diesel/bluehdi-130-s-s-gt/1001033351/"], ["1001033349", "Hyundai i20 1.0 T-GDI 120 CV 48V DCT N-Line 2023", "Hyundai", 34900, 18700, "Ibrida", 2023, 0, "https://www.clericiauto.it/auto/usate/como/hyundai/i20/ibrida/1-0-t-gdi-120-cv-48v-dct-n-line/1001033349/"], ["1001033347", "Volkswagen T-Cross 1.0 TSI Urban BMT 2019", "Volkswagen", 55000, 13400, "Benzina", 2019, 0, "https://www.clericiauto.it/auto/usate/como/volkswagen/t-cross/benzina/1-0-tsi-urban-bmt/1001033347/"], ["1001024797", "Land Rover Range Rover Velar 2.0D I4 204 CV S DARK EDITION 2025", "Land Rover", 24891, 52900, "Diesel", 2025, 1, "https://www.clericiauto.it/auto/usate/como/land-rover/range-rover-velar/diesel/2-0d-i4-204-cv-s-dark-edition/1001024797/"], ["1001024749", "Kia Sportage 1.6 TGDi GPL Business 2024", "Kia", 54100, 24800, "Benzina/GPL", 2024, 1, "https://www.clericiauto.it/auto/usate/como/kia/sportage/benzina-gpl/1-6-tgdi-gpl-business/1001024749/"], ["1001024748", "Kia Sportage 1.6 TGDi PHEV AWD AT GT-line Plus 2024", "Kia", 32800, 32500, "Ibrida", 2024, 1, "https://www.clericiauto.it/auto/usate/como/kia/sportage/ibrida/1-6-tgdi-phev-awd-at-gt-line-plus/1001024748/"], ["1001024747", "Kia Picanto 1.0 12V 5 porte Active 2020", "Kia", 59800, 9500, "Benzina", 2020, 0, "https://www.clericiauto.it/auto/usate/como/kia/picanto/benzina/1-0-12v-5-porte-active/1001024747/"], ["1001018731", "MG ZS 1.5 Hybrid+ Luxury 2025", "MG", 30500, 21900, "Ibrida", 2025, 1, "https://www.clericiauto.it/auto/usate/como/mg/zs/ibrida/1-5-hybrid-luxury/1001018731/"], ["1001018730", "Ford Fiesta 1.5 EcoBlue 5 porte Titanium 2020", "Ford", 56200, 10800, "Diesel", 2020, 0, "https://www.clericiauto.it/auto/usate/como/ford/fiesta/diesel/1-5-ecoblue-5-porte-titanium/1001018730/"], ["1001012157", "Chevrolet TrailBlazer 4.2 L6 LTZ 2003", "Chevrolet", 173200, 17500, "Benzina", 2003, 0, "https://www.clericiauto.it/auto/usate/como/chevrolet/trailblazer/benzina/4-2-l6-ltz/1001012157/"], ["1001012156", "Kia Sportage 1.6 TGDi MHEV Style 2022", "Kia", 80700, 18900, "Ibrida", 2022, 1, "https://www.clericiauto.it/auto/usate/como/kia/sportage/ibrida/1-6-tgdi-mhev-style/1001012156/"], ["1001012155", "Kia Sportage 1.6 GDI 2WD Energy 2020", "Kia", 65500, 14500, "Benzina", 2020, 1, "https://www.clericiauto.it/auto/usate/como/kia/sportage/benzina/1-6-gdi-2wd-energy/1001012155/"], ["1001012154", "Kia Sportage 1.6 CRDI 136 CV 2WD Mild Hybrid Business Class 2021", "Kia", 82400, 14900, "Diesel/Elettrica", 2021, 1, "https://www.clericiauto.it/auto/usate/como/kia/sportage/diesel-elettrica/1-6-crdi-136-cv-2wd-mild-hybrid-business-class/1001012154/"], ["1001012153", "Kia Stonic 1.0 T-GDi 120 CV MHEV DCT Style 2023", "Kia", 23300, 15900, "Ibrida", 2023, 1, "https://www.clericiauto.it/auto/usate/como/kia/stonic/ibrida/1-0-t-gdi-120-cv-mhev-dct-style/1001012153/"], ["1001012152", "Opel Corsa 1.2 130 CV GS Line 2022", "Opel", 35300, 10900, "Benzina", 2022, 0, "https://www.clericiauto.it/auto/usate/como/opel/corsa/benzina/1-2-130-cv-gs-line/1001012152/"], ["1001012150", "Nissan Qashqai MHEV 140 CV Acenta 2021", "Nissan", 89000, 16900, "Ibrida", 2021, 1, "https://www.clericiauto.it/auto/usate/como/nissan/qashqai/ibrida/mhev-140-cv-acenta/1001012150/"], ["1001012149", "Peugeot 5008 PureTech Turbo 130 S&S Allure 2020", "Peugeot", 50600, 14900, "Benzina", 2020, 1, "https://www.clericiauto.it/auto/usate/como/peugeot/5008/benzina/puretech-turbo-130-s-s-allure/1001012149/"], ["1000098736", "FIAT 500 1.0 Hybrid Connect 2022", "FIAT", 27300, 11900, "Ibrida", 2022, 0, "https://www.clericiauto.it/auto/usate/como/fiat/500/ibrida/1-0-hybrid-connect/1000098736/"], ["1000591941", "Nissan Qashqai e-Power N-Connecta 2023", "Nissan", 45400, 22900, "Ibrida", 2023, 1, "https://www.clericiauto.it/auto/usate/como/nissan/qashqai/ibrida/e-power-n-connecta/1000591941/"], ["1000381236", "Nissan Juke 1.6 HEV N-Connecta 2023", "Nissan", 29000, 18900, "Ibrida", 2023, 1, "https://www.clericiauto.it/auto/usate/como/nissan/juke/ibrida/1-6-hev-n-connecta/1000381236/"], ["1000539517", "Nissan Qashqai e-Power Tekna+ 2022", "Nissan", 70000, 23900, "Ibrida", 2022, 1, "https://www.clericiauto.it/auto/usate/como/nissan/qashqai/ibrida/e-power-tekna/1000539517/"], ["1000160620", "Nissan Qashqai e-Power Tekna 2023", "Nissan", 105000, 19800, "Ibrida", 2023, 1, "https://www.clericiauto.it/auto/usate/como/nissan/qashqai/ibrida/e-power-tekna/1000160620/"], ["1000222331", "FIAT 500 1.0 Hybrid Dolcevita 2024", "FIAT", 32300, 14400, "Ibrida", 2024, 0, "https://www.clericiauto.it/auto/usate/como/fiat/500/ibrida/1-0-hybrid-dolcevita/1000222331/"], ["10393295", "Nissan Qashqai MHEV 158 CV Xtronic Business 2022", "Nissan", 41000, 19900, "Ibrida", 2022, 1, "https://www.clericiauto.it/auto/usate/como/nissan/qashqai/ibrida/mhev-158-cv-xtronic-business/10393295/"], ["1000072153", "Nissan Qashqai e-Power N-Connecta (TETTO PAN.) 2023", "Nissan", 46000, 21900, "Ibrida", 2023, 1, "https://www.clericiauto.it/auto/usate/como/nissan/qashqai/ibrida/e-power-n-connecta-tetto-pan/1000072153/"], ["1000072150", "Nissan Qashqai e-Power N-Connecta 2023", "Nissan", 53900, 22500, "Ibrida", 2023, 1, "https://www.clericiauto.it/auto/usate/como/nissan/qashqai/ibrida/e-power-n-connecta/1000072150/"], ["1000139006", "Nissan Qashqai e-Power Tekna 2023", "Nissan", 29500, 23900, "Ibrida", 2023, 1, "https://www.clericiauto.it/auto/usate/como/nissan/qashqai/ibrida/e-power-tekna/1000139006/"], ["1001006692", "FIAT Panda 1.2 Easy 2018", "FIAT", 104200, 8500, "Benzina", 2018, 0, "https://www.clericiauto.it/auto/usate/como/fiat/panda/benzina/1-2-easy/1001006692/"], ["1000918366", "Peugeot 108 5p 1.0 vti Allure Top! E6 2018", "Peugeot", 65600, 8800, "Benzina", 2018, 0, "https://www.clericiauto.it/auto/usate/como/peugeot/108/benzina/5p-1-0-vti-allure-top-e6/1000918366/"], ["1000837903", "Opel Karl Rocks 1.0 73 CV 2018", "Opel", 40500, 8500, "Benzina", 2018, 0, "https://www.clericiauto.it/auto/usate/como/opel/karl/benzina/rocks-1-0-73-cv/1000837903/"], ["1000793392", "Kia Rio 5p 1.2 Cool eco Gpl 2016", "Kia", 104850, 8900, "Benzina", 2016, 0, "https://www.clericiauto.it/auto/usate/como/kia/rio/benzina/5p-1-2-cool-eco-gpl/1000793392/"], ["1000651774", "Nissan Micra 1.5 dCi 8V 5 porte Acenta 2017", "Nissan", 105200, 10900, "Diesel", 2017, 0, "https://www.clericiauto.it/auto/usate/como/nissan/micra/diesel/1-5-dci-8v-5-porte-acenta/1000651774/"], ["1000593836", "Toyota Aygo 1.0 VVT-i 69 CV 5 porte x-cite 2016", "Toyota", 107700, 8200, "Benzina", 2016, 0, "https://www.clericiauto.it/auto/usate/como/toyota/aygo/benzina/1-0-vvt-i-69-cv-5-porte-x-cite/1000593836/"], ["1000337642", "Kia ceed 1.6 crdi Pure 115cv 2019", "Kia", 107200, 8900, "Diesel", 2019, 0, "https://www.clericiauto.it/auto/usate/como/kia/ceed/diesel/1-6-crdi-pure-115cv/1000337642/"], ["1000313631", "FIAT Panda 1.4 16V 100 HP 2008", "FIAT", 99900, 10500, "Benzina", 2008, 1, "https://www.clericiauto.it/auto/usate/como/fiat/panda/benzina/1-4-16v-100-hp/1000313631/"], ["10617687", "Land Rover Discovery Sport 2.0 TD4 150 CV Pure 2016", "Land Rover", 116900, 9900, "Diesel", 2016, 1, "https://www.clericiauto.it/auto/usate/como/land-rover/discovery-sport/diesel/2-0-td4-150-cv-pure/10617687/"], ["7870207", "Nissan Townstar EV Townstar 1.3 130 CV aut. Van PC Acenta*NOLEGGIO* 2025", "Nissan", 1, 499, "Benzina", 2025, 0, "https://www.clericiauto.it/auto/usate/como/nissan/townstar-ev/benzina/townstar-1-3-130-cv-aut-van-pc-acenta-noleggio/7870207/"], ["10752317", "Land Rover Range Rover Sport 3.0 I6 PHEV 460 CV Dynamic SE 2026", "Land Rover", 120, 118800, "Benzina", 2026, 1, "https://www.clericiauto.it/auto/usate/como/land-rover/range-rover-sport/benzina/3-0-i6-phev-460-cv-dynamic-se/10752317/"], ["8375623", "Volvo XC90 T8 Plug-in Hybrid AWD 7 posti Ultra Bright KM0 2024", "Volvo", 1, 89900, "Ibrida", 2024, 1, "https://www.clericiauto.it/auto/usate/como/volvo/xc90/ibrida/t8-plug-in-hybrid-awd-7-posti-ultra-bright-km0/8375623/"], ["1000644345", "Land Rover Range Rover Sport 3.0D l6 249 CV MHEV Dark Edition Iva Esposta 2025", "Land Rover", 35353, 81750, "Diesel", 2025, 1, "https://www.clericiauto.it/auto/usate/como/land-rover/range-rover-sport/diesel/3-0d-l6-249-cv-mhev-dark-edition-iva-esposta/1000644345/"], ["10859598", "Volvo ES90 Single Motor Extended Range Ultra 2026", "Volvo", 1000, 71900, "Elettrica", 2026, 0, "https://www.clericiauto.it/auto/usate/como/volvo/es90/elettrica/single-motor-extended-range-ultra/10859598/"], ["1000977881", "Land Rover Defender 90 3.0D I6 200 CV AWD Auto S 2025", "Land Rover", 9000, 68800, "Diesel", 2025, 1, "https://www.clericiauto.it/auto/usate/como/land-rover/defender/diesel/90-3-0d-i6-200-cv-awd-auto-s/1000977881/"], ["1000996547", "Land Rover Defender 110 3.0D I6 200 CV AWD Auto S 2025", "Land Rover", 56521, 66800, "Diesel", 2025, 1, "https://www.clericiauto.it/auto/usate/como/land-rover/defender/diesel/110-3-0d-i6-200-cv-awd-auto-s/1000996547/"], ["1000241539", "Land Rover Range Rover Evoque 2.0D I4 163 CV AWD Auto Dynamic SE 2026", "Land Rover", 1400, 63600, "Diesel", 2026, 1, "https://www.clericiauto.it/auto/usate/como/land-rover/range-rover-evoque/diesel/2-0d-i4-163-cv-awd-auto-dynamic-se/1000241539/"], ["1000354157", "Land Rover Range Rover Evoque 1.5 I3 PHEV 269 CV AWD Auto S 2026", "Land Rover", 2400, 61900, "Ibrida", 2026, 1, "https://www.clericiauto.it/auto/usate/como/land-rover/range-rover-evoque/ibrida/1-5-i3-phev-269-cv-awd-auto-s/1000354157/"], ["1000383443", "BMW X4 xDrive 20d MHEV 48V M sport 2026", "BMW", 8000, 59900, "Diesel", 2026, 0, "https://www.clericiauto.it/auto/usate/como/bmw/x4/diesel/xdrive-20d-mhev-48v-m-sport/1000383443/"], ["1000501557", "Audi A4 RS4 Avant 2.9 TFSI Competition Plus Quattro TETTO 2024", "Audi", 62000, 59900, "Benzina", 2024, 0, "https://www.clericiauto.it/auto/usate/como/audi/a4/benzina/rs4-avant-2-9-tfsi-competition-plus-quattro-tetto/1000501557/"], ["1000962384", "BMW X3 xDrive30e MSport Pro 2025", "BMW", 43000, 58500, "Ibrida", 2025, 1, "https://www.clericiauto.it/auto/usate/como/bmw/x3/ibrida/xdrive30e-msport-pro/1000962384/"], ["1000943226", "Audi Q8 50 TDI 286 CV quattro tiptronic S-LINE 2023", "Audi", 78000, 56880, "Diesel", 2023, 0, "https://www.clericiauto.it/auto/usate/como/audi/q8/diesel/50-tdi-286-cv-quattro-tiptronic-s-line/1000943226/"], ["10666317", "Mazda CX-60 3.3L e-Skyactiv D 249 CV M Hybrid AWD Homura 2026", "Mazda", 1, 54900, "Diesel/Elettrica", 2026, 0, "https://www.clericiauto.it/auto/usate/como/mazda/cx-60/diesel-elettrica/3-3l-e-skyactiv-d-249-cv-m-hybrid-awd-homura/10666317/"], ["10842579", "Volvo V60 Cross Country B4 (d) AWD automatico Plus 2025", "Volvo", 1, 51400, "Diesel", 2025, 0, "https://www.clericiauto.it/auto/usate/como/volvo/v60-cross-country/diesel/b4-d-awd-automatico-plus/10842579/"]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const eur=n=>"€ "+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+const kmf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" km";
 const PV=[["Como",[["Lurate Caccivio","Via Varesina 99","031 390538"],["Tavernerio","SS Briantea, ang. Via Urago 11","031 428111"],["Como","Via Tentorio 11","031 505079"],["Como","Via del Lavoro 16","031 505079"],["Novedrate","Via Novedratese 23","031 4477053"],["Cantù","Via Piemonte 3","031 735177"]]],
  ["Varese",[["Varese","Viale Belforte 240","0332 331896"],["Induno Olona","Via Bruno Jamoretti 148","0332 200412"],["Saronno","Via Varese 2","02 9688014"],["Saronno","Via Parma 1","02 9688014"],["Busto Arsizio","Viale Luigi Pirandello 14","0331 622176"]]],
  ["Milano e Monza",[["Milano","Via Gallarate 178","02 3021291"],["Milano","Via G. B. Cassinis 7","02 57406201"],["Monza","Viale Campania 34","039 2001519"]]],
  ["Sondrio",[["Castione Andevenno","Via Ezio Vanoni 57","0342 358261"]]]];
-document.getElementById("prov").innerHTML=PV.map(([p,l])=>`<div class="pv rv"><h3>${p}<small>${l.length} ${l.length>1?"sedi":"sede"}</small></h3>${l.map(s=>`<div><b>${s[0]}</b>${s[1]}<br><a href="tel:+39${s[2].replace(/\s/g,"")}">${s[2]}</a></div>`).join("")}</div>`).join("");
-let a="un SUV",b="usata";
-function upd(){const t=`Salve, cerco ${a} ${b==="km 0"?"a km 0":b}. Cosa avete disponibile?`;document.getElementById("bub").textContent=t;document.getElementById("go").href="https://wa.me/393346931893?text="+encodeURIComponent(t);}
-[["cA",v=>a=v],["cB",v=>b=v]].forEach(([id,s])=>document.getElementById(id).addEventListener("click",e=>{const x=e.target.closest("button");if(!x)return;x.parentNode.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));s(x.textContent);upd();}));upd();
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
-document.querySelectorAll(".rv").forEach(el=>io.observe(el));
-const mo=document.getElementById("motto");new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){[...mo.children].forEach((s,i)=>setTimeout(()=>s.classList.add("on"),i*450));}}),{threshold:.5}).observe(mo);
+const LV=[["KIA","kia"],["Land Rover","land-rover"],["Volvo","volvo"],["Škoda","skoda"],["Nissan","nissan"],["Mazda","mazda"],["MG","mg"],["Changan","changan"],["Omoda",null],["Jaecoo",null],["Dongfeng",null]],LA=[["Jaguar","jaguar"],["MINI",null],["BMW",null],["Alfa Romeo","alfa-romeo"],["Citroën","citroen"]];
+const lg=a=>a.map(([n,s])=>`<div>${s?`<img src="https://cdn.dealerk.it/cars/make/brand/48/${s}.png" alt="" loading="lazy">`:`<span style="height:32px;display:grid;place-items:center;font-weight:800;font-size:15px">${n}</span>`}${n}</div>`).join("");
+$("#lgV").innerHTML=lg(LV);$("#lgA").innerHTML=lg(LA);
+$("#pv").innerHTML=PV.map(([p,L])=>`<div class="pc rv"><h3>${p}<span>${L.length} ${L.length===1?"sede":"sedi"}</span></h3><ul>${L.map(([c,a,t])=>`<li><b>${c}</b><span>${a}</span><br><a href="tel:+39${t.replace(/\s/g,"")}">${t}</a></li>`).join("")}</ul></div>`).join("");
+
+const chk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>',chev='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4l4 4 4-4"/></svg>';
+function DD(el,opts,val,onch,sub){const id=el.id+"L";
+ el.innerHTML=`<button type="button" class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}"><small>${el.dataset.label}</small><b></b>${chev}</button><ul class="ddl" role="listbox" id="${id}">${opts.map((o,i)=>`<li role="option" aria-selected="false"><span>${o}</span>${sub&&sub[i]!=null?`<em>${sub[i]}</em>`:""}${chk}</li>`).join("")}</ul>`;
+ const b=el.querySelector(".ddb"),li=[...el.querySelectorAll("li")];let cur=Math.max(0,opts.indexOf(val)),act=cur;
+ const set=(i,f)=>{cur=i;li.forEach((x,k)=>x.setAttribute("aria-selected",k===i));b.querySelector("b").textContent=opts[i];if(f)onch(opts[i],i)};
+ const hi=i=>{act=(i+li.length)%li.length;li.forEach((x,k)=>x.classList.toggle("act",k===act));li[act].scrollIntoView({block:"nearest"})};
+ const open=o=>{$$(".dd.open").forEach(d=>{if(d!==el){d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")}});el.classList.toggle("open",o);b.setAttribute("aria-expanded",o);if(o)hi(cur)};
+ b.onclick=()=>open(!el.classList.contains("open"));
+ b.onkeydown=e=>{const o=el.classList.contains("open");if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!o)open(true);else hi(act+(e.key==="ArrowDown"?1:-1))}else if((e.key==="Enter"||e.key===" ")&&o){e.preventDefault();set(act,true);open(false)}else if(e.key==="Escape")open(false)};
+ li.forEach((x,k)=>{x.onclick=()=>{set(k,true);open(false);b.focus()};x.onmousemove=()=>hi(k)});set(cur,false);return{set:v=>{const i=opts.indexOf(v);if(i>=0)set(i,false)}}}
+document.addEventListener("click",e=>{if(!e.target.closest(".dd"))$$(".dd.open").forEach(d=>{d.classList.remove("open");d.querySelector(".ddb").setAttribute("aria-expanded","false")})});
+const nav=$("#nav"),db=$(".demo");
+function onS(){const y=scrollY;nav.style.top=Math.max(0,db.offsetHeight-y)+"px";nav.classList.toggle("solid",y>40)}
+addEventListener("scroll",onS,{passive:true});onS();
+$("#burger").onclick=()=>{const o=nav.classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+$$("#menu a").forEach(a=>a.onclick=()=>nav.classList.remove("open"));
+
+/* filters (shared with 3D) */
+const K=["Tutte","Un SUV","Un'auto per la famiglia","Elettrica o ibrida","Low price, fino a 11.000 €"];
+let fk=0,fb="Tutte le marche",fmax=80000;
+const match=c=>{const[id,n,b,km,p,fu,y,suv]=c;if(fb!=="Tutte le marche"&&b!==fb)return false;if(p>fmax)return false;
+ if(fk===1&&!suv)return false;if(fk===2&&!(suv||/station|sw|touring|tourer|wagon|monovolume|xceed|ceed|octavia|superb|5008|7 posti|sportswagon/i.test(n)))return false;if(fk===3&&!/ibrid|elettr/i.test(fu||""))return false;if(fk===4&&p>11000)return false;return true};
+window.__match=CARS.map(()=>true);window.__CARS=CARS;
+function apply(){const L=CARS.filter(match);window.__match=CARS.map(match);$("#cnt").textContent=L.length;
+ $("#cars").innerHTML=L.length?L.map(c=>`<a class="car" href="${c[8]}" target="_blank" rel="noopener"><div class="im"><img src="img/u${c[0]}.webp" alt="${c[1]}" loading="lazy"></div><div class="bd"><h3>${c[1]}</h3><div class="sp"><span>${kmf(c[3])}</span><span>${c[5]||""}</span><span>${c[6]||""}</span></div><div class="pr"><b>${eur(c[4])}</b><span style="font-size:13px;font-weight:650;color:var(--blue)">Vedi scheda</span></div></div></a>`).join(""):`<div class="empty">Nessuna auto con questi filtri: alza il budget o scegli "Tutte".</div>`}
+const brands=[...new Set(CARS.map(c=>c[2]))].sort((a,b)=>CARS.filter(c=>c[2]===b).length-CARS.filter(c=>c[2]===a).length);
+DD($("#ddK"),K,K[0],(v,i)=>{fk=i;apply()});
+DD($("#ddB"),["Tutte le marche",...brands],"Tutte le marche",v=>{fb=v;apply()},[CARS.length,...brands.map(b=>CARS.filter(c=>c[2]===b).length)]);
+const bud=$("#bud");bud.oninput=()=>{fmax=+bud.value;bud.style.setProperty("--p",((fmax-5000)/75000*100)+"%");$("#budv").textContent=fmax>=80000?"Qualsiasi":eur(fmax);apply()};apply();
+
+/* composer */
+const CC=["un SUV","un'auto per la famiglia","un'auto elettrica o ibrida","un'auto low price"],UU=["usata","nuova","km 0"];let cc=0,uu=0;
+function up(){const t=`Buongiorno, cerco ${CC[cc]}, ${UU[uu]}. Potete mandarmi qualche proposta?`;$("#bubble").textContent=t;$("#send").href="https://wa.me/393346931893?text="+encodeURIComponent(t)}
+DD($("#ddC"),CC.map(c=>c[0].toUpperCase()+c.slice(1)),"Un SUV",(v,i)=>{cc=i;up()});DD($("#ddU"),UU.map(u=>u[0].toUpperCase()+u.slice(1)),"Usata",(v,i)=>{uu=i;up()});up();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+$$(".rv").forEach(e=>io.observe(e));
 </script>
+
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from "three";
-const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const canvas=document.getElementById("gl"),cnt=document.getElementById("cnt");
-let r;try{r=new THREE.WebGLRenderer({canvas,antialias:true});}catch(e){}
-if(r){
-r.setPixelRatio(Math.min(devicePixelRatio,1.75));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.setClearColor(0x3a4145,1);
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x3a4145,30,70);
-const cam=new THREE.PerspectiveCamera(40,1,.1,200);
-scene.add(new THREE.HemisphereLight(0xffffff,0x556066,2.2));
-const sun=new THREE.DirectionalLight(0xfff3df,2.2);sun.position.set(-14,24,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:80});scene.add(sun);
-// asphalt with painted stalls (shader)
-const ROWS=10,COLS=52,SW=1.25,SL=2.6,AISLE=3.2;
-const lotW=COLS*SW,lotD=ROWS*SL+Math.ceil(ROWS/2)*AISLE;
-const asphalt=new THREE.ShaderMaterial({uniforms:{uW:{value:lotW},uSW:{value:SW},uSL:{value:SL},uA:{value:AISLE}},
- vertexShader:`varying vec2 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xz;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`,
- fragmentShader:`uniform float uW,uSW,uSL,uA;varying vec2 vP;
- float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
- void main(){vec3 c=vec3(.2,.215,.225)+(h(floor(vP*24.))-.5)*.035;
-  float band=uSL*2.+uA;float z=mod(vP.y+1000.*band,band);float inStalls=step(z,uSL*2.);
-  float x=mod(vP.x+1000.*uSW,uSW);float sep=(1.-smoothstep(.02,.05,min(x,uSW-x)))*inStalls*step(.15,z)*step(z,uSL*2.-.15);
-  float mid=1.-smoothstep(.02,.05,abs(z-uSL));mid*=inStalls;
-  float edge=(1.-smoothstep(.03,.07,abs(z-uSL*2.)))+(1.-smoothstep(.03,.07,z));
-  float arrow=0.;float az=z-uSL*2.-uA*.5;if(abs(az)<.06&&mod(vP.x,6.)<2.2)arrow=1.;
-  vec3 paint=vec3(.95,.79,.3);c=mix(c,vec3(.92),clamp(sep+mid,0.,1.)*.85);c=mix(c,paint,clamp(edge*.0+arrow,0.,1.)*.9);
-  float inside=step(abs(vP.x),uW*.5+.6);c=mix(vec3(.31,.36,.33),c,inside);
-  gl_FragColor=vec4(c,1.);}`});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),asphalt);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
-const shadowCatcher=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.35}));shadowCatcher.rotation.x=-Math.PI/2;shadowCatcher.position.y=.002;shadowCatcher.receiveShadow=true;scene.add(shadowCatcher);
-// cars
-const body=new THREE.BoxGeometry(1.0,.42,2.15);body.translate(0,.32,0);
-const cabin=new THREE.BoxGeometry(.86,.36,1.15);cabin.translate(0,.68,-.08);
-const glassM=new THREE.MeshStandardMaterial({color:0x1b2328,metalness:.2,roughness:.15});
-const paintM=new THREE.MeshStandardMaterial({metalness:.55,roughness:.35});
-const N=520;const cars=new THREE.InstancedMesh(body,paintM,N),cabs=new THREE.InstancedMesh(cabin,glassM,N);cars.castShadow=cabs.castShadow=true;
-const pal=[0xf1f2f0,0xd9dcde,0x9aa1a6,0x5b6268,0x1f2428,0x1f3550,0x7a1f24,0xbfb39a,0x2d4f45,0x0E4A57];
-const slots=[];for(let r_=0;r_<ROWS;r_++)for(let c=0;c<COLS;c++){const band=Math.floor(r_/2),inBand=r_%2;const z=band*(SL*2+AISLE)+inBand*SL+SL/2-lotD/2;const x=c*SW+SW/2-lotW/2;slots.push({x,z,rot:inBand?Math.PI:0});}
-slots.sort(()=>Math.random()-.5);
-const used=slots.slice(0,N);const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(1,1,1),p=new THREE.Vector3(),col=new THREE.Color();
-const arrive=used.map((sl,i)=>({sl,t0:reduce?-9:Math.random()*2.2+i*.002}));
-used.forEach((sl,i)=>{col.set(pal[(i*7+Math.floor(Math.random()*3))%pal.length]);cars.setColorAt(i,col);});
-scene.add(cars,cabs);
-function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<760?55:40;cam.updateProjectionMatrix();}
-addEventListener("resize",resize);resize();
-let mx=0,my=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
-const clock=new THREE.Clock();
-function frame(){const t=clock.getElapsedTime();let shown=0;
- arrive.forEach((a,i)=>{const k=reduce?1:Math.min(1,Math.max(0,(t-a.t0)/1.1));if(k>0)shown++;const e=1-Math.pow(1-k,3);
-  p.set(a.sl.x,0,a.sl.z+(1-e)*(a.sl.rot?-3.4:3.4));q.setFromAxisAngle(new THREE.Vector3(0,1,0),a.sl.rot);s.setScalar(k<=0?0.0001:1);m4.compose(p,q,s);cars.setMatrixAt(i,m4);cabs.setMatrixAt(i,m4);});
- cars.instanceMatrix.needsUpdate=true;cabs.instanceMatrix.needsUpdate=true;if(cars.instanceColor)cars.instanceColor.needsUpdate=t<.2;
- cnt.textContent=Math.min(500,Math.round(shown/N*500))+(shown>=N?"+":"");
- const a=reduce?.4:t*.03+.4;cam.position.set(Math.sin(a)*22+mx*4,26+my*-3,Math.cos(a)*22+6);cam.lookAt(mx*2,0,0);
- r.render(scene,cam);requestAnimationFrame(frame);}
-frame();
+const cv=document.getElementById("gl"),hero=document.getElementById("hero"),tip=document.getElementById("tip");
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:"high-performance"})}catch(e){}
+if(R){
+const mob=()=>innerWidth<820;
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0,0);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xEEF1F7,15,30);
+const cam=new THREE.PerspectiveCamera(36,1,.1,100);
+const CARS=window.__CARS;const N=CARS.length;
+/* rounded card alpha */
+const ac=document.createElement("canvas");ac.width=300;ac.height=200;{const x=ac.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,300,200);x.fillStyle="#fff";x.beginPath();x.roundRect(2,2,296,196,18);x.fill()}
+const AT=new THREE.CanvasTexture(ac);
+const loader=new THREE.TextureLoader();
+const CW=2.4,CH=1.6;const geo=new THREE.PlaneGeometry(CW,CH);
+const helix=new THREE.Group();scene.add(helix);
+const cards=CARS.map((c,i)=>{const t=loader.load(`img/u${c[0]}.webp`);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+ const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:t,alphaMap:AT,transparent:true,side:THREE.DoubleSide,fog:true}));
+ const sh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x0c1020,transparent:true,opacity:.08,alphaMap:AT,depthWrite:false}));sh.position.set(.06,-.09,-.02);m.add(sh);
+ m.userData={i,slot:i,cur:new THREE.Vector3(),s:0,ts:1};helix.add(m);return m});
+const RAD=5.4,STEP=.36,DY=.17;
+function slotPos(k,n,out){const a=k*STEP;out.set(Math.sin(a)*RAD,(k-(n-1)/2)*DY,Math.cos(a)*RAD);return a}
+let W=0,H=0;
+function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.clearViewOffset();else cam.setViewOffset(W,H,-W*.22,0,W,H);cam.updateProjectionMatrix()}
+addEventListener("resize",size);new ResizeObserver(size).observe(cv);size();
+/* drag rotate */
+let rot=0,vel=.12,drag=false,lx=0,moved=0;
+cv.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;moved=0;cv.classList.add("drag");cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointerup",e=>{drag=false;cv.classList.remove("drag");if(moved<6&&hov)open(hov)});
+cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width*2-1;mouse.y=-(e.clientY-r.top)/r.height*2+1;mpx=e.clientX-r.left;mpy=e.clientY-r.top;if(drag){const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);vel=dx*.004/(1/60)*.02;rot+=dx*.005}});
+cv.addEventListener("pointerleave",()=>{mouse.x=9;tip.style.opacity=0});
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2(9,9);let mpx=0,mpy=0,hov=null;
+function open(m){const c=CARS[m.userData.i];window.open(c[8],"_blank","noopener")}
+let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+const t0=performance.now();let last=t0;const tmp=new THREE.Vector3();
+const eur=n=>"€ "+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+function frame(fd){const now=performance.now(),dt=fd??Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+ if(!drag){vel+=(.12-vel)*Math.min(1,dt*.8);rot+=vel*dt}
+ helix.rotation.y=rot;
+ const M=window.__match;const vis2=[];CARS.forEach((c,i)=>{if(M[i])vis2.push(i)});const n=vis2.length;const slot={};vis2.forEach((i,k)=>slot[i]=k);
+ cards.forEach((m,i)=>{const on=M[i];const k=on?slot[i]:m.userData.slot;if(on)m.userData.slot=k;const a=slotPos(k,on?n:N,tmp);
+  const intro=Math.min(1,Math.max(0,(t-.2-i*.012)/1.1)),e=1-Math.pow(1-intro,3);
+  m.position.lerp(tmp,Math.min(1,dt*4));m.rotation.y=a;
+  const ts=(on?1:0)*e*(hov===m?1.12:1);m.userData.s+=(ts-m.userData.s)*Math.min(1,dt*7);m.scale.setScalar(Math.max(.001,m.userData.s));m.visible=m.userData.s>.01});
+ ray.setFromCamera(mouse,cam);const hit=ray.intersectObjects(cards.filter(c=>c.visible),false).find(h=>h.object.userData);let nh=hit?hit.object:null;
+ if(nh&&!M[nh.userData.i])nh=null;
+ if(nh!==hov){hov=nh;cv.style.cursor=hov?"pointer":(drag?"grabbing":"grab")}
+ if(hov&&!drag){const c=CARS[hov.userData.i];tip.querySelector("b").textContent=c[1];tip.querySelector("span").textContent=`${String(c[3]).replace(/\B(?=(\d{3})+(?!\d))/g,".")} km, ${c[5]||""}`;tip.querySelector("i").textContent=eur(c[4]);tip.style.transform=`translate(${Math.min(mpx+18,W-230)}px,${mpy+18}px)`;tip.style.opacity=1}else tip.style.opacity=0;
+ const d=mob()?17:14.5;cam.position.set(0,1.2+Math.sin(t*.2)*.2,d);cam.lookAt(0,0,0);
+ R.render(scene,cam)}
+function loop(){if(vis)frame();requestAnimationFrame(loop)}
+loop();window.__g={frame};
 }
 </script>
 </body>
