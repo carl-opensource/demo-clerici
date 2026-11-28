@@ -330,7 +330,7 @@ const cards=CARS.map((c,i)=>{const t=loader.load(`img/u${c[0]}.webp`);t.colorSpa
  const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:t,alphaMap:AT,transparent:true,side:THREE.DoubleSide,fog:true}));
  const sh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x0c1020,transparent:true,opacity:.08,alphaMap:AT,depthWrite:false}));sh.position.set(.06,-.09,-.02);m.add(sh);
  m.userData={i,slot:i,cur:new THREE.Vector3(),s:0,ts:1};helix.add(m);return m});
-const RAD=3.9,STEP=.4,DY=.125;
+const RAD=4.1,STEP=.44,DY=.1;
 function slotPos(k,n,out){const a=k*STEP;out.set(Math.sin(a)*RAD,(k-(n-1)/2)*DY,Math.cos(a)*RAD);return a}
 let W=0,H=0;
 function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.clearViewOffset();else cam.setViewOffset(W,H,-W*.24,0,W,H);cam.updateProjectionMatrix()}
@@ -358,7 +358,7 @@ function frame(fd){const now=performance.now(),dt=fd??Math.min(.05,(now-last)/10
  if(nh&&!M[nh.userData.i])nh=null;
  if(nh!==hov){hov=nh;cv.style.cursor=hov?"pointer":(drag?"grabbing":"grab")}
  if(hov&&!drag){const c=CARS[hov.userData.i];tip.querySelector("b").textContent=c[1];tip.querySelector("span").textContent=`${String(c[3]).replace(/\B(?=(\d{3})+(?!\d))/g,".")} km, ${c[5]||""}`;tip.querySelector("i").textContent=eur(c[4]);tip.style.transform=`translate(${Math.min(mpx+18,W-230)}px,${mpy+18}px)`;tip.style.opacity=1}else tip.style.opacity=0;
- const d=mob()?15:17;cam.position.set(0,1.6+Math.sin(t*.2)*.2,d);cam.lookAt(0,-.2,0);helix.rotation.z=-.06;
+ const d=mob()?15.5:17.5;cam.position.set(0,1.6+Math.sin(t*.2)*.2,d);cam.lookAt(0,-.2,0);helix.rotation.z=-.06;
  R.render(scene,cam)}
 function loop(){if(vis)frame();requestAnimationFrame(loop)}
 loop();window.__g={frame};
