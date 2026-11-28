@@ -290,7 +290,7 @@ $$("#menu a").forEach(a=>a.onclick=()=>nav.classList.remove("open"));
 /* filters (shared with 3D) */
 const K=["Tutte","Un SUV","Un'auto per la famiglia","Elettrica o ibrida","Low price, fino a 11.000 €"];
 let fk=0,fb="Tutte le marche",fmax=80000;
-const match=c=>{const[id,n,b,km,p,fu,y,suv]=c;if(fb!=="Tutte le marche"&&b!==fb)return false;if(p>fmax)return false;
+const match=c=>{const[id,n,b,km,p,fu,y,suv]=c;if(fb!=="Tutte le marche"&&b!==fb)return false;if(fmax<80000&&p>fmax)return false;
  if(fk===1&&!suv)return false;if(fk===2&&!(suv||/station|sw|touring|tourer|wagon|monovolume|xceed|ceed|octavia|superb|5008|7 posti|sportswagon/i.test(n)))return false;if(fk===3&&!/ibrid|elettr/i.test(fu||""))return false;if(fk===4&&p>11000)return false;return true};
 window.__match=CARS.map(()=>true);window.__CARS=CARS;
 function apply(){const L=CARS.filter(match);window.__match=CARS.map(match);$("#cnt").textContent=L.length;
@@ -317,23 +317,23 @@ let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPr
 if(R){
 const mob=()=>innerWidth<820;
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0,0);
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xEEF1F7,15,30);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xEEF1F7,15,24);
 const cam=new THREE.PerspectiveCamera(36,1,.1,100);
 const CARS=window.__CARS;const N=CARS.length;
 /* rounded card alpha */
 const ac=document.createElement("canvas");ac.width=300;ac.height=200;{const x=ac.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,300,200);x.fillStyle="#fff";x.beginPath();x.roundRect(2,2,296,196,18);x.fill()}
 const AT=new THREE.CanvasTexture(ac);
 const loader=new THREE.TextureLoader();
-const CW=2.4,CH=1.6;const geo=new THREE.PlaneGeometry(CW,CH);
+const CW=1.65,CH=1.1;const geo=new THREE.PlaneGeometry(CW,CH);
 const helix=new THREE.Group();scene.add(helix);
 const cards=CARS.map((c,i)=>{const t=loader.load(`img/u${c[0]}.webp`);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
  const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:t,alphaMap:AT,transparent:true,side:THREE.DoubleSide,fog:true}));
  const sh=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x0c1020,transparent:true,opacity:.08,alphaMap:AT,depthWrite:false}));sh.position.set(.06,-.09,-.02);m.add(sh);
  m.userData={i,slot:i,cur:new THREE.Vector3(),s:0,ts:1};helix.add(m);return m});
-const RAD=5.4,STEP=.36,DY=.17;
+const RAD=3.9,STEP=.4,DY=.125;
 function slotPos(k,n,out){const a=k*STEP;out.set(Math.sin(a)*RAD,(k-(n-1)/2)*DY,Math.cos(a)*RAD);return a}
 let W=0,H=0;
-function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.clearViewOffset();else cam.setViewOffset(W,H,-W*.22,0,W,H);cam.updateProjectionMatrix()}
+function size(){W=cv.clientWidth;H=cv.clientHeight;R.setSize(W,H,false);cam.aspect=W/H;if(mob())cam.clearViewOffset();else cam.setViewOffset(W,H,-W*.24,0,W,H);cam.updateProjectionMatrix()}
 addEventListener("resize",size);new ResizeObserver(size).observe(cv);size();
 /* drag rotate */
 let rot=0,vel=.12,drag=false,lx=0,moved=0;
@@ -358,7 +358,7 @@ function frame(fd){const now=performance.now(),dt=fd??Math.min(.05,(now-last)/10
  if(nh&&!M[nh.userData.i])nh=null;
  if(nh!==hov){hov=nh;cv.style.cursor=hov?"pointer":(drag?"grabbing":"grab")}
  if(hov&&!drag){const c=CARS[hov.userData.i];tip.querySelector("b").textContent=c[1];tip.querySelector("span").textContent=`${String(c[3]).replace(/\B(?=(\d{3})+(?!\d))/g,".")} km, ${c[5]||""}`;tip.querySelector("i").textContent=eur(c[4]);tip.style.transform=`translate(${Math.min(mpx+18,W-230)}px,${mpy+18}px)`;tip.style.opacity=1}else tip.style.opacity=0;
- const d=mob()?17:14.5;cam.position.set(0,1.2+Math.sin(t*.2)*.2,d);cam.lookAt(0,0,0);
+ const d=mob()?15:17;cam.position.set(0,1.6+Math.sin(t*.2)*.2,d);cam.lookAt(0,-.2,0);helix.rotation.z=-.06;
  R.render(scene,cam)}
 function loop(){if(vis)frame();requestAnimationFrame(loop)}
 loop();window.__g={frame};
